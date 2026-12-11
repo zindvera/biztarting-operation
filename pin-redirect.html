@@ -83,11 +83,7 @@
         target.searchParams.set(key, value);
       });
 
-      const finalUrl = target.toString();
-
-      setTimeout(() => {
-        window.location.replace(finalUrl);
-      }, 2000);
+      window.location.replace(target.toString());
     })();
   </script>
 </body>
