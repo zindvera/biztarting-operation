@@ -71,7 +71,7 @@
 
   <main>
     <div class="spinner" aria-hidden="true"></div>
-    <p id="status-text" class="status-text">Checking URL...</p>
+    <p class="status-text">Redirecting...</p>
   </main>
 
   <script>
@@ -84,11 +84,6 @@
       });
 
       const finalUrl = target.toString();
-      const statusEl = document.getElementById("status-text");
-
-      setTimeout(() => {
-        if (statusEl) statusEl.textContent = "Redirecting to Biztarting...";
-      }, 1000);
 
       setTimeout(() => {
         window.location.replace(finalUrl);
