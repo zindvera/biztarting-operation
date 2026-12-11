@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Checking URL & Redirecting to Biztarting...</title>
+  <title>Redirecting to Biztarting...</title>
   <style>
     * {
       box-sizing: border-box;
@@ -38,55 +38,29 @@
     main {
       flex: 1;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      text-align: center;
-    }
-    .card {
-      max-width: 400px;
-      width: 100%;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 20px;
-      padding: 32px 24px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+      padding: 24px;
+      gap: 16px;
     }
     .spinner {
-      width: 32px;
-      height: 32px;
-      border: 3px solid #dbeafe;
+      width: 28px;
+      height: 28px;
+      border: 2.5px solid #dbeafe;
       border-top-color: #2563eb;
       border-radius: 50%;
-      margin: 0 auto 18px;
       animation: spin 0.75s linear infinite;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    h1 {
-      font-size: 18px;
-      margin: 0 0 8px;
-      font-weight: 700;
-      color: #0a111f;
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
-    p {
-      font-size: 14px;
-      color: #4b5563;
-      margin: 0 0 20px;
-      line-height: 1.5;
-    }
-    a {
-      display: inline-block;
-      background: #2563eb;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 14px;
-      padding: 11px 22px;
-      border-radius: 12px;
-      transition: background 0.15s ease;
-    }
-    a:hover {
-      background: #1d4ed8;
+    .status-text {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: #374151;
     }
   </style>
 </head>
@@ -96,12 +70,8 @@
   </header>
 
   <main>
-    <div class="card">
-      <div class="spinner"></div>
-      <h1 id="status-title">Checking URL...</h1>
-      <p id="status-desc">Verifying your link and redirecting to Biztarting...</p>
-      <a id="fallback-link" href="https://biztarting.xyz/">Continue to Biztarting →</a>
-    </div>
+    <div class="spinner" aria-hidden="true"></div>
+    <p id="status-text" class="status-text">Checking URL...</p>
   </main>
 
   <script>
@@ -114,15 +84,10 @@
       });
 
       const finalUrl = target.toString();
-      const link = document.getElementById("fallback-link");
-      const titleEl = document.getElementById("status-title");
-      const descEl = document.getElementById("status-desc");
-
-      if (link) link.href = finalUrl;
+      const statusEl = document.getElementById("status-text");
 
       setTimeout(() => {
-        if (titleEl) titleEl.textContent = "Redirecting to Biztarting...";
-        if (descEl) descEl.textContent = "Opening your custom name generator now.";
+        if (statusEl) statusEl.textContent = "Redirecting to Biztarting...";
       }, 1000);
 
       setTimeout(() => {
